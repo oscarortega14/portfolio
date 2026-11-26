@@ -1,4 +1,4 @@
-import type { Locale } from '@/types/content';
+import type { Locale } from '../types/content';
 
 type Meta = { title: string; description: string };
 
