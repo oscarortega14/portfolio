@@ -20,12 +20,12 @@ export const seoMeta: Record<string, Record<Locale, Meta>> = {
     es: {
       title: 'Selah — letras y Biblia para el videobeam de tu iglesia',
       description:
-        'Letras y Biblia en el videobeam de tu iglesia, controladas desde el celular. Gratis, de código abierto, sin publicidad y sin cuentas.',
+        'Letras y Biblia en el videobeam de tu iglesia, controladas desde el celular, con partituras y click para los músicos y los cultos de la semana planeados. Gratis, de código abierto y sin cuentas.',
     },
     en: {
       title: 'Selah — lyrics and Bible for your church projector',
       description:
-        "Lyrics and Bible on your church's projector, controlled from your phone. Free, open source, no ads and no accounts.",
+        "Lyrics and Bible on your church's projector, controlled from your phone, with sheet music and click for the band and the week's services planned. Free, open source, no accounts.",
     },
   },
   '/apps/selah/privacy': {
