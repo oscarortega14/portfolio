@@ -1,3 +1,4 @@
+import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import {
@@ -26,10 +27,47 @@ import { SELAH_REPO } from '@/legal/selahContent';
  */
 const STORE = {
   appStore: 'https://apps.apple.com/app/id6831222748' as string | null,
-  playStore: null as string | null,
+  playStore: 'https://play.google.com/store/apps/details?id=app.selah.remote' as string | null,
   microsoftStore: 'https://apps.microsoft.com/detail/9NP5ZZWWGLFK' as string | null,
 };
 const RELEASES = `${SELAH_REPO}/releases/latest`;
+const RELEASES_API = 'https://api.github.com/repos/oscarortega14/selah/releases/latest';
+
+type Os = 'windows' | 'mac' | 'android' | 'ios' | 'other';
+
+/** Qué sistema usa quien visita la página (el iPad moderno dice "Macintosh", pero tiene pantalla táctil). */
+function detectOs(): Os {
+  if (typeof navigator === 'undefined') return 'other';
+  const ua = navigator.userAgent;
+  if (/Android/i.test(ua)) return 'android';
+  if (/iPhone|iPad|iPod/i.test(ua)) return 'ios';
+  if (/Macintosh|Mac OS X/i.test(ua)) return navigator.maxTouchPoints > 1 ? 'ios' : 'mac';
+  if (/Windows/i.test(ua)) return 'windows';
+  return 'other';
+}
+
+type Assets = { msi: string; dmg: string; apk: string };
+const FALLBACK: Assets = { msi: RELEASES, dmg: RELEASES, apk: RELEASES };
+
+/** Enlaces directos a los archivos de la última versión en GitHub; si falla, la página de la versión. */
+function useLatestAssets(): Assets {
+  const [assets, setAssets] = useState<Assets>(FALLBACK);
+  useEffect(() => {
+    let alive = true;
+    fetch(RELEASES_API)
+      .then((r) => (r.ok ? r.json() : Promise.reject()))
+      .then((rel: { assets?: { name: string; browser_download_url: string }[] }) => {
+        const find = (ext: string) =>
+          rel.assets?.find((a) => a.name.toLowerCase().endsWith(ext))?.browser_download_url ?? RELEASES;
+        if (alive) setAssets({ msi: find('.msi'), dmg: find('.dmg'), apk: find('.apk') });
+      })
+      .catch(() => {});
+    return () => {
+      alive = false;
+    };
+  }, []);
+  return assets;
+}
 const GUIDE = `${SELAH_REPO}/raw/main/docs/Guia-voluntarios-Selah.pdf`;
 const IMG = '/apps/selah';
 
@@ -50,6 +88,9 @@ const content = {
     tagline: 'Letras y Biblia en el videobeam de tu iglesia, controladas desde el celular.',
     sub: 'Pensado para los voluntarios: se aprende en minutos. Gratis, de código abierto, sin publicidad y sin cuentas.',
     ctaWindows: 'Descargar para Windows',
+    ctaMac: 'Descargar para Mac',
+    ctaIos: 'Descargar en la App Store',
+    ctaAndroid: 'Descargar en Google Play',
     ctaHow: 'Cómo funciona',
     pills: ['Gratis', 'Código abierto', 'Sin publicidad', 'Sin cuentas'],
     howTitle: 'Cómo funciona',
@@ -75,6 +116,7 @@ const content = {
     dlSoon: 'Próximamente',
     dl: {
       windows: { t: 'Windows', d: 'Instalador .msi (Windows 10 y 11). Se actualiza solo.', b: 'Descargar' },
+      mac: { t: 'Mac', d: 'Instalador .dmg (Apple Silicon o Intel). La primera vez, macOS pide permiso: Ajustes del Sistema → Privacidad y seguridad → Abrir igualmente.', b: 'Descargar' },
       ms: { t: 'Microsoft Store', d: 'La misma versión, instalada y actualizada por la tienda.' },
       ios: { t: 'iPhone', d: 'Selah Remote en la App Store. iOS 17 o más nuevo.' },
       play: { t: 'Google Play', d: 'Selah Remoto para Android.' },
@@ -94,6 +136,9 @@ const content = {
     tagline: "Lyrics and Bible on your church's projector, controlled from your phone.",
     sub: 'Made for volunteers: you learn it in minutes. Free, open source, no ads and no accounts.',
     ctaWindows: 'Download for Windows',
+    ctaMac: 'Download for Mac',
+    ctaIos: 'Download on the App Store',
+    ctaAndroid: 'Get it on Google Play',
     ctaHow: 'How it works',
     pills: ['Free', 'Open source', 'No ads', 'No accounts'],
     howTitle: 'How it works',
@@ -119,6 +164,7 @@ const content = {
     dlSoon: 'Coming soon',
     dl: {
       windows: { t: 'Windows', d: '.msi installer (Windows 10 and 11). Updates itself.', b: 'Download' },
+      mac: { t: 'Mac', d: '.dmg installer (Apple Silicon or Intel). The first time, macOS asks for permission: System Settings → Privacy & Security → Open Anyway.', b: 'Download' },
       ms: { t: 'Microsoft Store', d: 'The same version, installed and updated by the store.' },
       ios: { t: 'iPhone', d: 'Selah Remote on the App Store. iOS 17 or newer.' },
       play: { t: 'Google Play', d: 'Selah Remote for Android.' },
@@ -201,6 +247,16 @@ export default function SelahLanding() {
   const { locale } = useLocalized();
   const { i18n } = useTranslation();
   const t = content[locale];
+  const assets = useLatestAssets();
+  const [os] = useState<Os>(detectOs);
+
+  const hero = {
+    windows: { href: assets.msi, label: t.ctaWindows },
+    mac: { href: assets.dmg, label: t.ctaMac },
+    ios: { href: STORE.appStore ?? RELEASES, label: t.ctaIos },
+    android: { href: STORE.playStore ?? assets.apk, label: t.ctaAndroid },
+    other: { href: assets.msi, label: t.ctaWindows },
+  }[os];
 
   return (
     <div style={{ background: c.bg, color: c.text, minHeight: '100vh' }}>
@@ -251,13 +307,13 @@ export default function SelahLanding() {
             <p className="text-lg leading-relaxed mb-8" style={{ color: c.muted }}>{t.sub}</p>
             <div className="flex flex-wrap gap-3 mb-8">
               <a
-                href={STORE.microsoftStore ?? RELEASES}
+                href={hero.href}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-2 rounded-full px-6 py-3 font-semibold transition-transform hover:-translate-y-0.5"
                 style={{ background: c.gold, color: '#241a05' }}
               >
-                <Download size={18} /> {t.ctaWindows}
+                <Download size={18} /> {hero.label}
               </a>
               <a
                 href="#como-funciona"
@@ -370,11 +426,12 @@ export default function SelahLanding() {
         <div className="max-w-6xl mx-auto">
           <SectionTitle>{t.dlTitle}</SectionTitle>
           <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
-            <DownloadCard icon={Monitor} title={t.dl.windows.t} desc={t.dl.windows.d} href={RELEASES} label={t.dl.windows.b} soon={t.dlSoon} />
+            <DownloadCard icon={Monitor} title={t.dl.windows.t} desc={t.dl.windows.d} href={assets.msi} label={t.dl.windows.b} soon={t.dlSoon} />
+            <DownloadCard icon={Monitor} title={t.dl.mac.t} desc={t.dl.mac.d} href={assets.dmg} label={t.dl.mac.b} soon={t.dlSoon} />
             <DownloadCard icon={Monitor} title={t.dl.ms.t} desc={t.dl.ms.d} href={STORE.microsoftStore} label={t.dl.ms.t} soon={t.dlSoon} />
             <DownloadCard icon={Smartphone} title={t.dl.ios.t} desc={t.dl.ios.d} href={STORE.appStore} label="App Store" soon={t.dlSoon} />
             <DownloadCard icon={Smartphone} title={t.dl.play.t} desc={t.dl.play.d} href={STORE.playStore} label="Google Play" soon={t.dlSoon} />
-            <DownloadCard icon={Smartphone} title={t.dl.apk.t} desc={t.dl.apk.d} href={RELEASES} label={t.dl.apk.b} soon={t.dlSoon} />
+            <DownloadCard icon={Smartphone} title={t.dl.apk.t} desc={t.dl.apk.d} href={assets.apk} label={t.dl.apk.b} soon={t.dlSoon} />
           </div>
         </div>
       </section>
