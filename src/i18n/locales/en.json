@@ -9,7 +9,7 @@
   },
   "about": {
     "title": "About me",
-    "description": "Senior software engineer based in Armenia, Colombia, focused on Ruby on Rails, with backend experience in Python (gRPC) and hands-on experience across React, TypeScript, and cloud infrastructure. Currently Tech Lead on an MCP hosting platform and AI marketplace, and author of the open-source gem jsonapi_responses.",
+    "description": "Senior software engineer based in Armenia, Colombia, focused on Ruby on Rails, with backend experience in Python (gRPC) and hands-on experience across React, TypeScript, and cloud infrastructure. Currently Tech Lead of a 5-engineer team on an MCP hosting platform and AI marketplace, and author of the open-source gem jsonapi_responses.",
     "skillsTitle": "Skills",
     "linkedin": "LinkedIn",
     "contact": "Contact"
