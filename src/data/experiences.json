@@ -4,8 +4,8 @@
     "position": 1,
     "company": "EPAM Systems",
     "job_title": {
-      "en": "Senior Software Engineer · Acting Team Lead — MCP Hosting / AI Marketplace",
-      "es": "Ingeniero de Software Senior · Team Lead en funciones — MCP Hosting / AI Marketplace"
+      "en": "Senior Software Engineer · Tech Lead — MCP Hosting / AI Marketplace",
+      "es": "Ingeniero de Software Senior · Tech Lead — MCP Hosting / AI Marketplace"
     },
     "description": {
       "en": "Leading the day-to-day work of the engineering team that builds and operates a platform for hosting MCP servers and an AI marketplace for a U.S. automotive technology company. Coordinate the team's work: break down and assign tasks, and drive the discussion of the current epics in planning meetings. Coordinate the team's security responsibilities through its dedicated security channel, delegating and following up on security tasks. Take part in the production on-call rotation.",
