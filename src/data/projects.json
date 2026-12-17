@@ -50,7 +50,7 @@
     "image_url": "https://images.pexels.com/photos/3184291/pexels-photo-3184291.jpeg",
     "published": true,
     "featured": true,
-    "position": 2
+    "position": 3
   },
   {
     "id": 2,
@@ -75,7 +75,7 @@
     "image_url": "https://images.pexels.com/photos/1181271/pexels-photo-1181271.jpeg",
     "published": true,
     "featured": true,
-    "position": 3
+    "position": 4
   },
   {
     "id": 4,
@@ -101,6 +101,32 @@
     "image_url": "/apps/selah/destacado.jpg",
     "published": true,
     "featured": true,
-    "position": 4
+    "position": 5
+  },
+  {
+    "id": 5,
+    "title": {
+      "en": "jsonapi_responses",
+      "es": "jsonapi_responses"
+    },
+    "description": {
+      "en": "An open-source Ruby gem that lets a single Rails API endpoint serve multiple response shapes (?view=minimal|summary|full), reducing payload size and endpoint duplication. Includes automatic Kaminari pagination and Pundit-style responders. Born from a serializer over-fetching problem in Iswo Academy; 4,000+ downloads on RubyGems.",
+      "es": "Una gema open source de Ruby que permite que un solo endpoint de una API en Rails entregue varias formas de respuesta (?view=minimal|summary|full), reduciendo el tamaño del payload y la duplicación de endpoints. Incluye paginación automática con Kaminari y responders al estilo de Pundit. Nació de un problema de sobrecarga de datos en los serializers de Iswo Academy; más de 4.000 descargas en RubyGems."
+    },
+    "technologies": [
+      "Ruby",
+      "Ruby on Rails",
+      "RubyGems",
+      "Kaminari",
+      "Open Source"
+    ],
+    "github_url": "https://github.com/oscarortega14/jsonapi_responses",
+    "live_url": "https://rubygems.org/gems/jsonapi_responses",
+    "app_store_url": null,
+    "play_store_url": null,
+    "image_url": "https://images.pexels.com/photos/574071/pexels-photo-574071.jpeg",
+    "published": true,
+    "featured": true,
+    "position": 2
   }
 ]

@@ -1,18 +1,42 @@
 [
   {
-    "id": 1,
+    "id": 5,
     "position": 1,
     "company": "EPAM Systems",
     "job_title": {
-      "en": "Senior Software Engineer — Ruby on Rails & Python (gRPC)",
-      "es": "Ingeniero de Software Senior — Ruby on Rails & Python (gRPC)"
+      "en": "Senior Software Engineer · Acting Team Lead — MCP Hosting / AI Marketplace",
+      "es": "Ingeniero de Software Senior · Team Lead en funciones — MCP Hosting / AI Marketplace"
     },
     "description": {
-      "en": "Embedded within Google's Cloud Learning Services engineering team (Google Skills / Qwiklabs) as a partner engineer for client Google, owning the core Ruby on Rails monolith alongside production Python (gRPC) backend microservices, Cloud Spanner data layers, and deterministic agent-ready runtime tooling in a distributed Google FTE / partner environment (google3, Buganizer, CL/PR workflows). Maintain and evolve the core Ruby on Rails monolith powering Google Skills / Qwiklabs, using Turbo (Turbo Streams / Turbo Frames) and Web Components integrated with HAML for real-time UX without a heavy frontend framework. Own production Python 3.11 backend development for Google Skills' core cloud provisioning microservice, designing and evolving gRPC API handlers. Manage cloud resource lifecycle microservices on GKE, automating the creation, IAM/SAML provisioning, and cleanup of ephemeral GCP projects backed by Cloud Spanner and Redis. Architect and pitch AI-driven vulnerability remediation proposals to Google engineering stakeholders, prototyping MCP integrations using FastMCP and leading the architectural pivot toward a zero-extra-infrastructure Agentic Skill model. Lead runtime and dependency modernizations (Python 3.11, Protobuf 4.x), improving gRPC reliability, atomic database transactions, and background worker efficiency. Support and optimize frontend applications and UI components, collaborating with cross-functional engineering, UX, and QA teams in an agile environment.",
-      "es": "Integrado al equipo de ingeniería de Cloud Learning Services de Google (Google Skills / Qwiklabs) como ingeniero partner para el cliente Google, a cargo tanto del monolito principal en Ruby on Rails como de microservicios backend en Python (gRPC) en producción, capas de datos en Cloud Spanner, y herramientas de runtime determinísticas listas para agentes, dentro de un entorno distribuido de Google (FTEs y partners) (google3, Buganizer, flujos CL/PR). Mantengo y evoluciono el monolito principal en Ruby on Rails que impulsa Google Skills / Qwiklabs, usando Turbo (Turbo Streams / Turbo Frames) y Web Components integrados con HAML para UX en tiempo real sin necesidad de un framework de frontend pesado. Desarrollo backend en producción con Python 3.11 para el microservicio central de aprovisionamiento en la nube de Google Skills, diseñando y evolucionando manejadores de API gRPC. Gestiono microservicios de ciclo de vida de recursos cloud en GKE, automatizando la creación, el aprovisionamiento IAM/SAML, y la limpieza de proyectos efímeros de GCP respaldados por Cloud Spanner y Redis. Arquitecto y presento propuestas de remediación de vulnerabilidades impulsadas por IA a stakeholders de ingeniería de Google, prototipando integraciones MCP con FastMCP y liderando el pivote arquitectónico hacia un modelo de Agentic Skill sin infraestructura adicional. Lidero modernizaciones de runtime y dependencias (Python 3.11, Protobuf 4.x), mejorando la confiabilidad de gRPC, las transacciones atómicas de base de datos, y la eficiencia de los workers en segundo plano. Apoyo y optimizo aplicaciones frontend y componentes de UI, colaborando con equipos multifuncionales de ingeniería, UX y QA en un ambiente ágil."
+      "en": "Leading the day-to-day work of the engineering team that builds and operates a platform for hosting MCP servers and an AI marketplace for a U.S. automotive technology company. Coordinate the team's work: break down and assign tasks, and drive the discussion of the current epics in planning meetings. Coordinate the team's security responsibilities through its dedicated security channel, delegating and following up on security tasks. Take part in the production on-call rotation.",
+      "es": "Lidero el trabajo diario del equipo de ingeniería que construye y opera una plataforma para hospedar servidores MCP y un marketplace de IA para una empresa estadounidense de tecnología automotriz. Coordino el trabajo del equipo: desgloso y asigno tareas, y conduzco la discusión de las épicas actuales en las reuniones de planeación. Coordino las responsabilidades de seguridad del equipo a través de su canal dedicado, delegando y haciendo seguimiento a las tareas de seguridad. Participo en la rotación de on-call de producción."
+    },
+    "start_date": "2026-11-09",
+    "end_date": null,
+    "location": "Remote",
+    "company_url": "https://www.epam.com",
+    "technologies": [
+      "Python",
+      "TypeScript",
+      "Go",
+      "Terraform",
+      "Model Context Protocol (MCP)"
+    ]
+  },
+  {
+    "id": 1,
+    "position": 2,
+    "company": "EPAM Systems",
+    "job_title": {
+      "en": "Senior Software Engineer — Ruby on Rails & Python (gRPC) · Client: Google",
+      "es": "Ingeniero de Software Senior — Ruby on Rails & Python (gRPC) · Cliente: Google"
+    },
+    "description": {
+      "en": "Partner engineer embedded in Google's Cloud Learning Services team (Google Skills / Qwiklabs). Maintained the core Ruby on Rails monolith, using Turbo and Web Components with HAML for real-time UX. Maintained and operated production Python 3.11 gRPC services on GKE, backed by Cloud Spanner and Redis, that keep a pool of ~100,000 pre-provisioned GCP projects ready for lab requests. Architected and pitched an AI-driven vulnerability remediation agent, deployed to the team as an Agentic Skill; since then, the team has remediated 100+ security vulnerabilities in six months.",
+      "es": "Ingeniero partner integrado al equipo de Cloud Learning Services de Google (Google Skills / Qwiklabs). Mantuve el monolito principal en Ruby on Rails, usando Turbo y Web Components con HAML para UX en tiempo real. Mantuve y operé servicios gRPC en Python 3.11 en producción sobre GKE, respaldados por Cloud Spanner y Redis, que mantienen un pool de ~100.000 proyectos de GCP preaprovisionados para los laboratorios. Diseñé y presenté un agente de remediación de vulnerabilidades con IA, desplegado al equipo como Agentic Skill; desde entonces, el equipo ha remediado más de 100 vulnerabilidades de seguridad en seis meses."
     },
     "start_date": "2025-07-03",
-    "end_date": null,
+    "end_date": "2026-10-31",
     "location": "Remote",
     "company_url": "https://www.epam.com",
     "technologies": [
@@ -22,23 +46,24 @@
       "GKE",
       "Cloud Spanner",
       "Redis",
+      "Elasticsearch",
       "Protobuf",
       "Turbo",
       "HAML",
-      "Google Cloud"
+      "FastMCP"
     ]
   },
   {
     "id": 2,
-    "position": 2,
+    "position": 3,
     "company": "Fuzati",
     "job_title": {
       "en": "Senior Ruby on Rails Engineer",
       "es": "Ingeniero Senior en Ruby on Rails"
     },
     "description": {
-      "en": "Built and maintained an educational platform for K-12 students across multiple U.S. states, powering online assessments in subjects like theology, math, and reading, and generating performance reports for teachers and school administrators with data-driven insights into student and school-level progress. Maintained and enhanced a monolithic Ruby on Rails application, leveraging gems such as Devise, Impersonate, Ransack, and Prawn to build features and optimize functionality. Developed unit tests for controllers, models, and services using RSpec to ensure high code quality and maintainability. Implemented dynamic user interactions using jQuery and vanilla JavaScript, integrating React.js components for specific features when needed. Managed application deployments and server infrastructure through Cloud66, ensuring smooth, reliable delivery of updates. Collaborated closely with stakeholders to gather and translate client requirements into impactful platform features, within an Agile Scrum environment.",
-      "es": "Construí y mantuve una plataforma educativa para estudiantes K-12 en múltiples estados de EE. UU., impulsando evaluaciones en línea en materias como teología, matemáticas y lectura, y generando reportes de desempeño para docentes y administradores escolares con información basada en datos sobre el progreso de estudiantes y escuelas. Mantuve y mejoré una aplicación monolítica en Ruby on Rails, utilizando gemas como Devise, Impersonate, Ransack y Prawn para construir funcionalidades y optimizar el rendimiento. Desarrollé pruebas unitarias para controllers, models y services usando RSpec, asegurando alta calidad y mantenibilidad del código. Implementé interacciones dinámicas de usuario usando jQuery y JavaScript vanilla, integrando componentes de React.js para funcionalidades específicas cuando fue necesario. Gestioné despliegues de la aplicación e infraestructura de servidores mediante Cloud66, asegurando una entrega fluida y confiable de actualizaciones. Colaboré estrechamente con stakeholders para recopilar y traducir requerimientos del cliente en funcionalidades de alto impacto, dentro de un ambiente Agile Scrum."
+      "en": "Built and maintained a Ruby on Rails monolith for an educational platform serving ~120 K-12 schools across the U.S., powering ~500,000 online assessments and performance reports for teachers and administrators. Built features such as role impersonation, advanced search and PDF reports with Devise, Impersonate, Ransack and Prawn; wrote RSpec tests; and managed deployments through Cloud66.",
+      "es": "Construí y mantuve un monolito en Ruby on Rails para una plataforma educativa usada por ~120 escuelas K-12 en EE. UU., con ~500.000 evaluaciones en línea y reportes de desempeño para docentes y administradores. Desarrollé funcionalidades como suplantación de roles, búsqueda avanzada y reportes en PDF con Devise, Impersonate, Ransack y Prawn; escribí pruebas con RSpec; y gestioné los despliegues con Cloud66."
     },
     "start_date": "2024-08-03",
     "end_date": "2025-06-03",
@@ -57,15 +82,15 @@
   },
   {
     "id": 3,
-    "position": 3,
+    "position": 4,
     "company": "GFT Technologies",
     "job_title": {
       "en": "Senior Ruby on Rails Engineer",
       "es": "Ingeniero Senior en Ruby on Rails"
     },
     "description": {
-      "en": "Joined as a Semi-senior Ruby on Rails Engineer for client Ecosistemas de Negocio Colombia and was promoted to Senior after one year for consistently strong performance. Maintained and evolved a Ruby on Rails API for a B2B electronic invoicing platform, including asynchronous job processing, XML handling, and integration with external microservices; testing with RSpec and project management through Azure DevOps. Developed and optimized invoice-processing pipelines handling 100,000+ invoices per month, ensuring scalability and reliability. Managed asynchronous background jobs and XML data integration for seamless data exchange with external microservices. Implemented automated tests for controllers and models with RSpec, increasing test coverage from 60% to 80%. Deployed and maintained applications on AWS EC2 using Docker containers to streamline infrastructure and deployments. Utilized Azure DevOps for efficient project management, and PostgreSQL for database management and optimization.",
-      "es": "Ingresé como Ingeniero Semi-senior en Ruby on Rails para el cliente Ecosistemas de Negocio Colombia y fui promovido a Senior después de un año por mi desempeño consistentemente sólido. Mantuve y evolucioné una API en Ruby on Rails para una plataforma B2B de facturación electrónica, incluyendo procesamiento de jobs asíncronos, manejo de XML, e integración con microservicios externos; pruebas con RSpec y gestión de proyecto mediante Azure DevOps. Desarrollé y optimicé pipelines de procesamiento de facturas manejando más de 100,000 facturas mensuales, garantizando escalabilidad y confiabilidad. Gestioné jobs asíncronos en segundo plano e integración de datos XML para un intercambio de datos fluido con microservicios externos. Implementé pruebas automatizadas para controllers y models con RSpec, incrementando la cobertura de pruebas del 60% al 80%. Desplegué y mantuve aplicaciones en AWS EC2 usando contenedores Docker para optimizar la infraestructura y los despliegues. Utilicé Azure DevOps para una gestión de proyecto eficiente, y PostgreSQL para la gestión y optimización de bases de datos."
+      "en": "Joined as a Semi-senior Ruby on Rails Engineer for client Ecosistemas de Negocio Colombia and was promoted to Senior after one year. Maintained a Rails API for a B2B electronic invoicing platform processing 100,000+ invoices per month, with background jobs, XML handling and external microservices. Served as acting Tech Lead for the 8-person team during the lead's transition: ran sprint planning, assigned tasks, reviewed and approved pull requests, deployed to staging, and monitored production alerts in New Relic. Raised RSpec test coverage from 60% to 80%.",
+      "es": "Ingresé como Ingeniero Semi-senior en Ruby on Rails para el cliente Ecosistemas de Negocio Colombia y fui promovido a Senior después de un año. Mantuve una API en Rails para una plataforma B2B de facturación electrónica que procesa más de 100.000 facturas al mes, con jobs en segundo plano, manejo de XML y microservicios externos. Fui Tech Lead en funciones del equipo de 8 personas durante la transición del líder: dirigí la planeación de sprints, asigné tareas, revisé y aprobé pull requests, desplegué a staging y monitoreé las alertas de producción en New Relic. Subí la cobertura de pruebas con RSpec del 60% al 80%."
     },
     "start_date": "2022-03-03",
     "end_date": "2024-07-03",
@@ -78,12 +103,13 @@
       "Docker",
       "Azure DevOps",
       "XML",
-      "PostgreSQL"
+      "PostgreSQL",
+      "New Relic"
     ]
   },
   {
     "id": 4,
-    "position": 4,
+    "position": 5,
     "company": "ISWO",
     "job_title": {
       "en": "Jr. Ruby on Rails Engineer",
